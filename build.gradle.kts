@@ -3,10 +3,10 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-// Kotlin floor 2.4.20: anything below it (2.4.20 Beta / RC included) is refused. The stack and the Neton
+// Kotlin floor 2.5.0: anything below it (2.5.0 Beta / RC included) is refused. The stack and the Neton
 // repositories share one Kotlin line; mixed versions break K/N klibs in ways that are hard to read.
 run {
-    val required = KotlinVersion(2, 4, 20)
+    val required = KotlinVersion(2, 5, 0)
     val actual = org.jetbrains.kotlin.gradle.plugin.getKotlinPluginVersion(logger)
     val parts = actual.substringBefore('-').split('.').map { it.toIntOrNull() ?: 0 } + listOf(0, 0, 0)
     val parsed = KotlinVersion(parts[0], parts[1], parts[2])
