@@ -38,6 +38,7 @@ import com.netonstream.privchat.application.module.privchat.client.dto.ListGroup
 import com.netonstream.privchat.application.module.privchat.client.dto.ListGroupsResponse
 import com.netonstream.privchat.application.module.privchat.client.dto.ListLoginLogsQuery
 import com.netonstream.privchat.application.module.privchat.client.dto.ListLoginLogsResponse
+import com.netonstream.privchat.application.module.privchat.client.dto.MessageIdentity
 import com.netonstream.privchat.application.module.privchat.client.dto.ListMessagesQuery
 import com.netonstream.privchat.application.module.privchat.client.dto.ListMessagesResponse
 import com.netonstream.privchat.application.module.privchat.client.dto.ListUserFriendsResponse
@@ -505,6 +506,8 @@ class PrivchatServiceClientImpl(
     }
 
     // ──────────── Admin: 消息查询 ────────────
+
+    override suspend fun messageIdentity(id: Long): MessageIdentity? = getDecoded("/api/service/messages/$id", MessageIdentity.serializer())
 
     override suspend fun listMessages(query: ListMessagesQuery): ListMessagesResponse {
         val cursor = query.afterMessageId

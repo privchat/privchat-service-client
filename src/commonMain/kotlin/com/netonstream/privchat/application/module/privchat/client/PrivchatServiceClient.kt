@@ -33,6 +33,7 @@ import com.netonstream.privchat.application.module.privchat.client.dto.ListGroup
 import com.netonstream.privchat.application.module.privchat.client.dto.ListGroupsResponse
 import com.netonstream.privchat.application.module.privchat.client.dto.ListLoginLogsQuery
 import com.netonstream.privchat.application.module.privchat.client.dto.ListLoginLogsResponse
+import com.netonstream.privchat.application.module.privchat.client.dto.MessageIdentity
 import com.netonstream.privchat.application.module.privchat.client.dto.ListMessagesQuery
 import com.netonstream.privchat.application.module.privchat.client.dto.ListMessagesResponse
 import com.netonstream.privchat.application.module.privchat.client.dto.ListUserFriendsResponse
@@ -400,6 +401,8 @@ interface PrivchatServiceClient {
      * 消息列表查询。`channelId` / `userId` 至少需要一个有效过滤；controller 应在两个都
      * null 时直接拒绝。
      */
+    suspend fun messageIdentity(id: Long): MessageIdentity? = null
+
     suspend fun listMessages(query: ListMessagesQuery): ListMessagesResponse
 
     // ──────────── Admin: 私聊频道反查 ────────────

@@ -73,3 +73,12 @@ data class ListMessagesQuery(
     val afterMessageId: Long? = null,
     val asc: Boolean = false,
 )
+
+/** The service detail endpoint uses a numeric type. Only trust its envelope, not quoted text. */
+@Serializable
+data class MessageIdentity(
+    @SerialName("message_id") val id: Long,
+    @SerialName("channel_id") val channel: Long,
+    @SerialName("sender_id") val sender: Long,
+    val deleted: Boolean, val revoked: Boolean,
+)
