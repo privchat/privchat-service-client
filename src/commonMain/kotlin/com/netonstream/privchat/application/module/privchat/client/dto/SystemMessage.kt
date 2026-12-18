@@ -74,6 +74,7 @@ data class SendSystemMessageToUserRequest(
      * **必须** user_type ∈ {1=System, 2=Bot}，server 强校验。
      */
     @SerialName("sender_id") val senderId: Long? = null,
+    @SerialName("dedup_key") val dedupKey: String? = null,
 )
 
 @Serializable
